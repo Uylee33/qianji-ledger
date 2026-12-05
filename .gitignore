@@ -1,4 +1,7 @@
 .DS_Store
-*.json
+/*.json
 *.zip
 .env*
+node_modules/
+dist/
+.wrangler/

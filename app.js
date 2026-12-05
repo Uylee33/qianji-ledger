@@ -1,5 +1,6 @@
 import {categories,types,groups,sources,yen,id,today,shiftDays,weekStart,validDate,validTime,normalize,categoryFor,matches,report,parseOCR,resolveOriginal,creditStatement,parseCreditStatement,creditRowKey,readCheckedBill,planBillImport} from './ledger.js?v=12';
 
+const cloudUrl='https://qianji-cloud-ledger.yaoqinyu7533.chatgpt.site/';
 const key='qianji-ledger-public-v1';
 const empty=()=>({rows:[],assets:[],rules:{},budgets:{},imports:[],customCategories:[]});
 let real=empty(), demo=empty(), mode='real', billDraft=null;
@@ -305,7 +306,7 @@ function render() {
   $('#rail').innerHTML=brand+'<nav class="side-nav" aria-label="主导航">'+navButtons()+'</nav><div class="rail-foot">'+icon('shield')+' 截图在本机识别<br>'+link('账本与备份','settings')+'</div>';
   $('#mobile-nav').innerHTML=navButtons();
   const summary=getReport();
-  $('#app').innerHTML='<div class="shell">'+top()+({home:homeView,list:listView,report:reportView,assets:assetsView}[page])(summary)+'</div>';
+  $('#app').innerHTML='<div class="shell">'+top()+'<div class="notice">云端版已上线，支持登录和跨设备同步。<a class="link" href="'+cloudUrl+'" target="_blank" rel="noopener">打开云端版</a><p class="sub">旧账请在本页「账本设置」导出，再到云端版导入。</p></div>'+({home:homeView,list:listView,report:reportView,assets:assetsView}[page])(summary)+'</div>';
 }
 function field(label,name,value='',type='text',extras='',wide=false,errorId='') {
   const input='<label class="field'+(wide&&!errorId?' wide':'')+'">'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extras+(errorId?' aria-describedby="'+errorId+'"':'')+'></label>';
@@ -446,7 +447,7 @@ function uploadDialog() {
     '<div class="actions form-actions"><button class="btn primary" id="start-ocr">'+icon('scan')+'开始识别</button></div></form>');
 }
 function settings() {
-  modal('账本与备份','<p class="notice">个人账本保存在当前浏览器。换设备或清除站点数据前，可以导出 JSON 留存。完整账本暂不支持直接导回。截图原图不会保存到账本。</p>'+
+  modal('账本与备份','<p><a class="btn primary" href="'+cloudUrl+'" target="_blank" rel="noopener">打开云端版</a></p><p class="notice">个人账本保存在当前浏览器。换设备或清除站点数据前，可以导出 JSON 留存。完整账本暂不支持直接导回。截图原图不会保存到账本。</p>'+
     '<div class="actions">'+button('导入已核对账单','checked-bill','primary')+button('导出个人账本','export')+button(mode==='demo'?'打开个人账本':'查看示例账本',mode==='demo'?'mode:real':'mode:demo','ghost')+'</div>'+
     '<details><summary>清空本机个人账本</summary><p>会清除该浏览器内的交易、资产和预算。</p>'+button('确认清空','clear','danger')+'</details>');
 }
